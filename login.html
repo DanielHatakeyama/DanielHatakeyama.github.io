@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Log in</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e3f0ea,#0c211d);--ink:light-dark(#10312b,#e3f0ea);--go:light-dark(#0b6e5f,#6fdcc3);--on:light-dark(#fff,#0c211d);--bad:light-dark(#a3281c,#ffab9c)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 "Bricolage Grotesque",system-ui,sans-serif}
+#sky{position:absolute;inset:0;width:100%;height:100%;color:var(--go)}
+header{position:relative;min-height:100vh;min-height:100svh;display:grid;place-items:center;overflow:hidden;padding:24px}
+form{position:relative;width:min(340px,100%);display:grid;gap:12px;background:var(--bg);padding:20px;border-radius:14px}
+label{font-weight:600}input,button{width:100%;font:inherit;min-height:52px;border-radius:10px;border:2px solid var(--go);padding:0 14px}
+input{background:transparent;color:inherit;margin-top:6px}button{background:var(--go);color:var(--on);font-weight:600;cursor:pointer}button:disabled{opacity:.6}
+p{margin:0;min-height:27px;color:var(--bad)}:focus-visible{outline:3px solid var(--go);outline-offset:3px}
+.u{position:absolute;opacity:0;pointer-events:none;height:0;min-height:0;padding:0;border:0}
+</style></head><body>
+<header><canvas id="sky" aria-hidden="true"></canvas>
+<form id="f"><input class="u" autocomplete="username" value="home" tabindex="-1" aria-hidden="true" readonly>
+<label>Password<input id="p" type="password" autocomplete="current-password" required></label><button id="b">Log in</button><p id="m" role="alert"></p></form></header>
+<script src="flock.js"></script>
+<script>
+(()=>{
+const D=/*DATA*/null,$=i=>document.getElementById(i),un=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),S=crypto.subtle;
+async function open(raw){const k=await S.importKey('raw',raw,'AES-GCM',false,['decrypt']);const t=new TextDecoder().decode(await S.decrypt({name:'AES-GCM',iv:un(D.iv)},k,un(D.data)));document.open();document.write(t);document.close()}
+let saved;try{saved=localStorage.getItem('k')}catch{}
+if(saved)open(un(saved)).catch(()=>localStorage.removeItem('k'));
+$('f').onsubmit=async e=>{e.preventDefault();$('b').disabled=true;$('b').textContent='Checking';$('m').textContent='';
+  const pw=await S.importKey('raw',new TextEncoder().encode($('p').value.trim()),'PBKDF2',false,['deriveBits']),raw=new Uint8Array(await S.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:un(D.salt),iterations:D.n},pw,256));
+  try{await open(raw);try{localStorage.setItem('k',btoa(String.fromCharCode(...raw)))}catch{}}catch{$('m').textContent='Wrong password';$('b').disabled=false;$('b').textContent='Log in';$('p').select()}};
+})();
+</script></body></html>
