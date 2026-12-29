@@ -1,2 +1,3 @@
 # DanielHatakeyama.github.io
-## Test.
+
+Forwards to https://danielhatakeyama.com
