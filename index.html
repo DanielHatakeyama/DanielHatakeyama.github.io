@@ -1,32 +1,14 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
-<title>Log in</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Daniel Hatakeyama</title>
+<meta name="description" content="Daniel Hatakeyama’s homepage.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M15 8 2 3l3 5-3 5z' fill='%23f08a4b'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap">
-<style>
-:root{color-scheme:light dark;--bg:light-dark(#e3f0ea,#0c211d);--ink:light-dark(#10312b,#e3f0ea);--go:light-dark(#0b6e5f,#6fdcc3);--on:light-dark(#fff,#0c211d);--bad:light-dark(#a3281c,#ffab9c)}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 "Bricolage Grotesque",system-ui,sans-serif}
-#sky{position:absolute;inset:0;width:100%;height:100%;color:var(--go)}
-header{position:relative;min-height:100vh;min-height:100svh;display:grid;place-items:center;overflow:hidden;padding:24px}
-form{position:relative;width:min(340px,100%);display:grid;gap:12px;background:var(--bg);padding:20px;border-radius:14px}
-label{font-weight:600}input,button{width:100%;font:inherit;min-height:52px;border-radius:10px;border:2px solid var(--go);padding:0 14px}
-input{background:transparent;color:inherit;margin-top:6px}button{background:var(--go);color:var(--on);font-weight:600;cursor:pointer}button:disabled{opacity:.6}
-p{margin:0;min-height:27px;color:var(--bad)}:focus-visible{outline:3px solid var(--go);outline-offset:3px}
-.u{position:absolute;opacity:0;pointer-events:none;height:0;min-height:0;padding:0;border:0}
-</style></head><body>
-<header><canvas id="sky" aria-hidden="true"></canvas>
-<form id="f"><input class="u" autocomplete="username" value="home" tabindex="-1" aria-hidden="true" readonly>
-<label>Password<input id="p" type="password" autocomplete="current-password" required></label><button id="b">Log in</button><p id="m" role="alert"></p></form></header>
+<link rel="stylesheet" href="style.css">
+</head><body class="home">
+<canvas id="sky" aria-hidden="true"></canvas>
+<nav aria-label="Main"><a href="./" aria-current="page">Home</a><a href="projects.html">Projects</a><a href="https://github.com/DanielHatakeyama">GitHub</a><a href="https://claude.ai/artifact/2cANHuzXvJuyNxGbyNXJ6v" class="small">Party planner</a></nav>
+<main><h1>Daniel<br>Hatakeyama</h1></main>
 <script src="flock.js"></script>
-<script>
-(()=>{
-const D={"n":600000,"salt":"Dyy2tUQKU77v0bQ5S0SAFg==","iv":"N+lr1HnmNnw/HBc4","data":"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"},$=i=>document.getElementById(i),un=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),S=crypto.subtle;
-async function open(raw){const k=await S.importKey('raw',raw,'AES-GCM',false,['decrypt']);const t=new TextDecoder().decode(await S.decrypt({name:'AES-GCM',iv:un(D.iv)},k,un(D.data)));document.open();document.write(t);document.close()}
-let saved;try{saved=localStorage.getItem('k')}catch{}
-if(saved)open(un(saved)).catch(()=>localStorage.removeItem('k'));
-$('f').onsubmit=async e=>{e.preventDefault();$('b').disabled=true;$('b').textContent='Checking';$('m').textContent='';
-  const pw=await S.importKey('raw',new TextEncoder().encode($('p').value.trim()),'PBKDF2',false,['deriveBits']),raw=new Uint8Array(await S.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:un(D.salt),iterations:D.n},pw,256));
-  try{await open(raw);try{localStorage.setItem('k',btoa(String.fromCharCode(...raw)))}catch{}}catch{$('m').textContent='Wrong password';$('b').disabled=false;$('b').textContent='Log in';$('p').select()}};
-})();
-</script></body></html>
+</body></html>
