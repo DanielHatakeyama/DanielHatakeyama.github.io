@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Daniel Hatakeyama</title>
+<meta name="description" content="Projects by Daniel Hatakeyama.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M15 8 2 3l3 5-3 5z' fill='%230b6e5f'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e3f0ea,#0c211d);--ink:light-dark(#10312b,#e3f0ea);--soft:light-dark(#3f635b,#a3c4ba);--go:light-dark(#0b6e5f,#6fdcc3);--line:light-dark(#b4d0c6,#24483f)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 "Bricolage Grotesque",system-ui,sans-serif}
+#sky{position:absolute;inset:0;width:100%;height:100%}
+header{position:relative;height:min(62vh,560px);display:flex;align-items:flex-end;overflow:hidden}
+h1{position:relative;margin:0 0 .2em;font-size:clamp(46px,11vw,132px);line-height:.92;font-weight:800;letter-spacing:-.03em}
+.w{width:100%;max-width:1100px;margin:0 auto;padding:0 24px}
+main.w{padding-top:48px;padding-bottom:64px}
+ul{list-style:none;margin:0;padding:0}
+li a{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:4px 32px;padding:20px 0;border-top:1px solid var(--line);color:inherit;text-decoration:none}
+li b{font-size:24px;line-height:1.2;font-weight:600}li span{color:var(--soft)}
+li a:hover b{color:var(--go);text-decoration:underline;text-underline-offset:4px}
+@media(max-width:640px){li a{grid-template-columns:1fr}}
+footer{display:flex;flex-wrap:wrap;gap:4px 28px;border-top:1px solid var(--line);padding-top:16px;font-size:16px}
+footer a{color:var(--go);padding:10px 0}
+:focus-visible{outline:3px solid var(--go);outline-offset:4px}
+</style></head><body>
+<header><canvas id="sky" aria-hidden="true"></canvas><div class="w"><h1>Daniel<br>Hatakeyama</h1></div></header>
+<main class="w">
+<ul>
+<li><a href="https://github.com/DanielHatakeyama/BoidEngine"><b>BoidEngine</b><span>A flocking simulation built like a small game engine, made with Ben Xiang and River Jordan.</span></a></li>
+<li><a href="https://github.com/DanielHatakeyama/brain-tumor-classification-gradcam"><b>Brain tumor classification</b><span>A neural network that classifies brain tumors, with Grad-CAM to show what it looked at. Made with John Danekind.</span></a></li>
+<li><a href="https://github.com/DanielHatakeyama/nixos-config"><b>NixOS config</b><span>My whole laptop setup, written as code.</span></a></li>
+</ul>
+<footer><a href="https://github.com/DanielHatakeyama">GitHub</a><a href="https://claude.ai/artifact/2cANHuzXvJuyNxGbyNXJ6v">Party planner</a></footer>
+</main>
+<script>
+/* A small flock: steer apart, match direction, stay together, and avoid the pointer. */
+const c=document.getElementById('sky'),x=c.getContext('2d'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let W,H,B=[],P=null;
+function size(){const d=devicePixelRatio||1;W=c.clientWidth;H=c.clientHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);const n=Math.min(130,Math.round(W*H/5500));while(B.length<n)B.push({x:Math.random()*W,y:Math.random()*H,a:Math.random()*7});B.length=n}
+function step(){
+  for(const b of B){let sx=0,sy=0,ax=0,ay=0,cx=0,cy=0,n=0;
+    for(const o of B){if(o===b)continue;const dx=o.x-b.x,dy=o.y-b.y,d=dx*dx+dy*dy;if(d>3600)continue;n++;ax+=Math.cos(o.a);ay+=Math.sin(o.a);cx+=dx;cy+=dy;if(d<400){sx-=dx/(d+1);sy-=dy/(d+1)}}
+    let vx=Math.cos(b.a),vy=Math.sin(b.a);
+    if(n){vx+=ax/n*.09+cx/n*.0012+sx*.9;vy+=ay/n*.09+cy/n*.0012+sy*.9}
+    if(P){const dx=b.x-P.x,dy=b.y-P.y,d=Math.hypot(dx,dy);if(d<110){vx+=dx/d*.35;vy+=dy/d*.35}}
+    b.a=Math.atan2(vy,vx)+(Math.random()-.5)*.06;b.x=(b.x+Math.cos(b.a)*1.5+W)%W;b.y=(b.y+Math.sin(b.a)*1.5+H)%H}}
+function draw(){x.clearRect(0,0,W,H);x.fillStyle=getComputedStyle(document.querySelector('footer a')).color;x.globalAlpha=.55;for(const b of B){x.save();x.translate(b.x,b.y);x.rotate(b.a);x.beginPath();x.moveTo(9,0);x.lineTo(-6,-4.5);x.lineTo(-3,0);x.lineTo(-6,4.5);x.fill();x.restore()}}
+function go(){if(!document.hidden&&scrollY<H){step();draw()}requestAnimationFrame(go)}
+size();for(let i=0;i<250;i++)step();draw();addEventListener('resize',()=>{size();draw()});
+const h=document.querySelector('header');h.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();P={x:e.clientX-r.left,y:e.clientY-r.top}});h.addEventListener('pointerleave',()=>P=null);
+if(!still)go();
+</script></body></html>
