@@ -15,4 +15,4 @@ h1{margin:0;font-weight:800;letter-spacing:-.035em;line-height:.9;font-size:clam
 .cards a:hover{transform:translateY(-5px)}.cards svg{display:block;width:100%;height:auto}
 .cards div{padding:20px 22px 22px;display:flex;flex-direction:column;flex:1}.cards h2{margin:0 0 6px;font-size:25px;line-height:1.15}.cards p{margin:0 0 18px}.cards small{margin-top:auto;font-size:15px;color:#4c6073}
 @media(prefers-reduced-motion:reduce){.cards a{transition:none}.cards a:hover{transform:none}}
-nav .small{margin-left:auto;font-size:15px;font-weight:400;padding-top:13px}@media(max-width:480px){nav{gap:0 20px}}
+@media(max-width:480px){nav{gap:0 20px}}
